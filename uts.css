@@ -1,0 +1,276 @@
+/* === STYLE UMUM === */
+body {
+  padding-top: 4.5rem;
+  background-color: #f8f9fa;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* === NAVBAR === */
+.navbar {
+  background-color: #cfdcd5 !important; /* hijau sage muda */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #2f4f4f !important;
+  letter-spacing: 1px;
+}
+
+.navbar .btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* === CARD PRODUK === */
+.card {
+  border: none;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .product-img {
+  transform: scale(1.05);
+}
+
+/* === TEKS PRODUK === */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2f4f4f;
+}
+
+.price {
+  color: #4e8b70;
+  font-weight: bold;
+}
+
+/* === TOMBOL TAMBAH KE KERANJANG === */
+.btn-primary {
+  background-color: #8ac6a3;
+  border-color: #8ac6a3;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #78b593;
+  border-color: #78b593;
+}
+
+/* === BAGIAN KERANJANG DAN ADMIN === */
+.card-body h5 {
+  color: #2f4f4f;
+}
+
+.table th {
+  background-color: #d8e2dc;
+  color: #2f4f4f;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* === FOOTER CATATAN === */
+.footer-note {
+  font-size: 0.9rem;
+  color: #666;
+  background-color: #e9f5ee;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* === TOAST === */
+.toast-body {
+  background-color: #8ac6a3;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* === FORM ADMIN & CHECKOUT === */
+.form-control, .form-select {
+  border-radius: 8px;
+  border-color: #ced4da;
+}
+
+.btn-success {
+  background-color: #8ac6a3;
+  border-color: #8ac6a3;
+}
+
+.btn-success:hover {
+  background-color: #78b593;
+  border-color: #78b593;
+}
+
+.modal-content {
+  border-radius: 12px;
+}
+
+/* ====== BERANDA (HOME) STYLE ====== */
+#homeView {
+  height: 100vh;
+  background: url('gambar beckground.jpg') center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.animate-fade {
+  animation: fadeIn 1.5s ease;
+}
+
+.animate-pop {
+  animation: popIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.halaman {
+  display: none;
+}
+
+.halaman.aktif {
+  display: block;
+}
+/* === Navigasi Halaman === */
+#homeView, #productsViewWrapper, #cartArea, #adminView {
+  display: none;
+}
+
+#homeView.active {
+  display: flex !important;
+}
+
+#productsViewWrapper.active,
+#cartArea.active,
+#adminView.active {
+  display: block !important;
+}
+
+/* 🌟 Efek menyala lembut + animasi muncul di beranda */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 5px #a8edea,
+      0 0 10px #a8edea,
+      0 0 20px #6fe7dd,
+      0 0 40px #6fe7dd;
+  }
+  to {
+    text-shadow:
+      0 0 10px #a8edea,
+      0 0 20px #a8edea,
+      0 0 30px #6fe7dd,
+      0 0 60px #6fe7dd;
+  }
+}
+
+/* ✨ Judul utama */
+#homeView h1 {
+  color: #ffffff;
+  text-shadow:
+    0 0 5px #a8edea,
+    0 0 10px #a8edea,
+    0 0 20px #6fe7dd,
+    0 0 40px #6fe7dd;
+  animation: fadeInUp 1s ease-out, glow 3s ease-in-out infinite alternate;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 🌙 Teks bawah (paragraf) */
+#homeView p {
+  color: #e8fdfb;
+  text-shadow:
+    0 0 4px #a8edea,
+    0 0 8px #6fe7dd,
+    0 0 15px #6fe7dd;
+  animation: fadeInUp 1.5s ease-out, glow 4s ease-in-out infinite alternate;
+  font-size: 1.1rem;
+}
+
+/* 💫 Tombol "Mulai Belanja" dengan efek menyala */
+#homeView button {
+  background-color: transparent;
+  border: 2px solid #a8edea;
+  color: #a8edea;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow:
+    0 0 5px #a8edea,
+    0 0 10px #6fe7dd;
+  box-shadow:
+    0 0 10px #a8edea,
+    0 0 20px #6fe7dd;
+  animation: fadeInUp 2s ease-out, glow 5s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+#homeView button:hover {
+  background-color: #a8edea;
+  color: #003f3c;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 20px #6fe7dd,
+    0 0 40px #6fe7dd;
+}
+
+

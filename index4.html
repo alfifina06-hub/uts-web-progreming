@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toko Online alfina (Frontend) - Admin & Customer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="uts.css">
+    </head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Alfina-store</a>
+    <div class="d-flex ms-auto gap-2">
+      <button class="btn btn-outline-light" id="productsBtn">Produk</button>
+      <button class="btn btn-light" id="cartBtn">Keranjang <span class="badge bg-danger ms-1" id="cartCount">0</span></button>
+      <button class="btn btn-secondary" id="adminToggle">Masuk Admin</button>
+    </div>
+  </div>
+  
+</nav>
+<section id="homeView" class="d-flex align-items-center justify-content-center text-center flex-column">
+  <div class="home-overlay"></div>
+  <div class="home-content">
+<section id="beranda" class="halaman aktif">
+    <h1>Selamat Datang di Toko Alfina</h1>
+    <p>Temukan berbagai produk menarik di sini.</p>
+    <button id="mulai-belanja">Mulai Belanja</button>
+</section>
+  </div>
+</section>
+<main class="container mt-3" id="mainContent" style="display: none;"></main>
+  <div id="customerView">
+    <div id="productsViewWrapper">
+        <div class="row mb-3">
+            <div class="col">
+                <h1 class="h4">Alfina store </h1>
+                <p class="footer-note">Selamat berbelanja di toko kami kami siap melayani dengan baik :</p>
+            </div>
+        </div>
+        <div id="productsArea" class="row g-3"></div>
+    </div>
+    
+    <div id="cartArea" class="row g-3" style="display:none;">
+        </div>
+    </div>
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Keranjang</h5>
+            <div id="cartItems"></div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div>
+                <button id="clearCartBtn" class="btn btn-sm btn-outline-danger">Kosongkan</button>
+              </div>
+              <div class="text-end">
+                <div class="mb-2">Subtotal: <strong id="cartSubtotal">Rp 0</strong></div>
+                <button id="checkoutBtn" class="btn btn-primary">Check Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="adminView" style="display:none;">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Panel Admin - Produk</h5>
+            <form id="adminProductForm" class="row g-2">
+              <input type="hidden" id="prodId">
+              <div class="col-12"><input id="prodName" class="form-control" placeholder="Nama produk" required></div>
+              <div class="col-6"><input id="prodPrice" class="form-control" placeholder="Harga (angka)" required></div>
+              <div class="col-6"><input id="prodStock" class="form-control" placeholder="Stok (angka)" required></div>
+              <div class="col-12 d-flex gap-2">
+                <button class="btn btn-success">Simpan / Tambah</button>
+                <button type="button" id="cancelEdit" class="btn btn-secondary">Batal</button>
+              </div>
+            </form>
+            <hr>
+            <div id="adminProductsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Panel Admin - Pesanan</h5>
+            <div id="adminOrdersList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="logoutAdmin" class="btn btn-outline-danger">Logout Admin</button>
+  </div>
+
+</main>
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="checkoutForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Form Check Out</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Nama</label>
+              <input type="text" id="custName" class="form-control" required>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Telepon</label>
+              <input type="tel" id="custPhone" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Alamat</label>
+              <textarea id="custAddress" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Metode Pembayaran</label>
+              <select id="paymentMethod" class="form-select" required>
+                <option value="">Pilih...</option>
+                <option value="cash">Bayar Tunai</option>
+                <option value="transfer">Transfer Bank</option>
+                <option value="ewallet">E-Wallet</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Catatan (opsional)</label>
+              <input id="note" class="form-control">
+            </div>
+
+            <div class="col-12">
+              <h6>Ringkasan Pesanan</h6>
+              <div id="orderSummary"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-success">Kirim Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <form id="adminLoginForm">
+        <div class="modal-header"><h5 class="modal-title">Login Admin</h5></div>
+        <div class="modal-body">
+          <div class="mb-2"><input id="adminUser" class="form-control" placeholder="Username" required></div>
+          <div class="mb-2"><input id="adminPass" type="password" class="form-control" placeholder="Password" required></div>
+          <div class="form-text">masukan username dan pasword: <strong>alfina</strong> / <strong>utsweb</strong></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-primary">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+    const homeView = document.getElementById("homeView");
+    const mainContent = document.getElementById("mainContent"); 
+    const productsView = document.getElementById("productsViewWrapper");
+    const cartView = document.getElementById("cartArea");
+    const adminView = document.getElementById("adminView");
+
+  
+    const productsBtn = document.getElementById("productsBtn");
+    const cartBtn = document.getElementById("cartBtn");
+    const startBtn = document.getElementById("mulai-belanja");
+    function showPage(pageName) {
+        homeView.style.display = "none";
+        mainContent.style.display = "none";
+        if (productsView) productsView.style.display = "none";
+        if (cartView) cartView.style.display = "none";
+        if (adminView) adminView.style.display = "none";
+        if (pageName === 'home') {
+            homeView.style.display = "flex"; 
+        } else {
+            mainContent.style.display = "block"; 
+            if (pageName === 'products') {
+                if (productsView) productsView.style.display = "block";
+            } else if (pageName === 'cart') {
+                if (cartView) cartView.style.display = "block";
+            } else if (pageName === 'admin') {
+                if (adminView) adminView.style.display = "block";
+            }
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    startBtn.addEventListener("click", () => {
+        showPage('products');
+    });
+
+    productsBtn.addEventListener("click", () => {
+        showPage('products');
+    });
+
+    cartBtn.addEventListener("click", () => {
+        showPage('cart');
+    });
+    
+    document.addEventListener("DOMContentLoaded", () => {
+        showPage('home'); 
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="uts.js"></script>
+</body>
+</html>
+
